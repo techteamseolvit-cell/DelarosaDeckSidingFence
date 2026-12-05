@@ -1,0 +1,416 @@
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0 !important; padding: 0 !important; }
+  .elementor-widget-html, .elementor-widget-html .elementor-widget-container, .e-con, .e-con-inner, .elementor-section, .elementor-column-wrap {
+    margin: 0 !important; padding: 0 !important; gap: 0 !important; --gap: 0px !important;
+  }
+  .dr-root {
+    --dr-primary: #182438;
+    --dr-deep: #0F1724;
+    --dr-soft: #243652;
+    --dr-accent: #B86B35;
+    --dr-accent2: #D4844A;
+    --dr-surface: #F8F6F2;
+    --dr-ink: #141926;
+    --dr-muted: #4b5568;
+    --dr-border: rgba(20, 25, 38, 0.1);
+    --dr-head: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    --dr-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --dr-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    font-family: var(--dr-body);
+    color: var(--dr-ink);
+    background: #ffffff;
+    line-height: 1.65;
+    width: 100%;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  .dr-root *, .dr-root *::before, .dr-root *::after { box-sizing: border-box; }
+  .dr-root a { color: inherit; text-decoration: none; }
+  .dr-root img { max-width: 100%; display: block; }
+  .dr-root h1, .dr-root h2, .dr-root h3, .dr-root h4 { font-family: var(--dr-head); font-weight: 700; line-height: 1.12; letter-spacing: -0.025em; margin: 0 0 0.5em; }
+  .dr-root h1 { font-size: clamp(2.2rem, 5.8vw, 3.8rem); text-wrap: balance; }
+  .dr-root h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); text-wrap: balance; }
+  .dr-root h3 { font-size: 1.22rem; }
+  .dr-root p { margin: 0 0 1rem; }
+  .dr-container { width: min(1200px, 100% - 36px); margin-inline: auto; }
+  .dr-eyebrow { display: inline-flex; align-items: center; gap: 10px; font-family: var(--dr-head); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dr-accent); margin-bottom: 0.85rem; }
+  .dr-eyebrow::before { content: ""; width: 20px; height: 2px; background: var(--dr-accent); border-radius: 2px; }
+  .dr-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0.85rem 1.65rem; border-radius: 8px; font-family: var(--dr-head); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; border: 1.5px solid transparent; cursor: pointer; white-space: nowrap; transition: transform 180ms var(--dr-ease), box-shadow 180ms var(--dr-ease), filter 180ms ease, background 180ms ease; }
+  .dr-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.24); }
+  .dr-btn:active { transform: translateY(0) scale(0.98); }
+  .dr-btn--accent { background: var(--dr-accent); color: #ffffff !important; }
+  .dr-btn--accent:hover { filter: brightness(1.08); }
+  .dr-btn--outline-light { border-color: rgba(255, 255, 255, 0.5); color: #ffffff !important; background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(8px); }
+  .dr-btn--outline-light:hover { background: #ffffff; color: var(--dr-deep) !important; }
+  .dr-btn--primary { background: var(--dr-primary); color: #ffffff !important; }
+  .dr-btn--sm { min-height: 42px; padding: 0.65rem 1.2rem; font-size: 0.78rem; }
+  .dr-btn--block { width: 100%; }
+
+  .dr-header { position: sticky; top: var(--dr-sticky-top, 0px); z-index: 100; background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--dr-border); transition: box-shadow 220ms ease; }
+  .dr-header.is-scrolled { box-shadow: 0 8px 28px -10px rgba(0, 0, 0, 0.14); }
+  .dr-header__inner { display: flex; align-items: center; justify-content: space-between; min-height: 72px; gap: 1rem; }
+  .dr-brand { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .dr-logo img { height: 42px; width: auto; }
+  .dr-brand__mark { width: 40px; height: 40px; border-radius: 10px; background: var(--dr-primary); color: var(--dr-accent); display: grid; place-items: center; font-family: var(--dr-head); font-weight: 700; font-size: 1.1rem; }
+  .dr-brand__name { font-family: var(--dr-head); font-weight: 700; font-size: 1rem; color: var(--dr-ink); line-height: 1.1; }
+  .dr-brand__sub { display: block; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dr-accent); }
+  .dr-nav { display: none; align-items: center; gap: 1.8rem; }
+  .dr-nav a { font-family: var(--dr-head); font-size: 0.9rem; font-weight: 600; color: var(--dr-ink); position: relative; padding: 4px 0; }
+  .dr-nav a::after { content: ""; position: absolute; left: 0; bottom: 0; width: 0; height: 2px; background: var(--dr-accent); transition: width 220ms var(--dr-ease); }
+  .dr-nav a:hover::after, .dr-nav a.is-active::after { width: 100%; }
+  .dr-header__actions { display: flex; align-items: center; gap: 0.9rem; }
+  .dr-header__phone { display: none; align-items: center; gap: 6px; font-family: var(--dr-head); font-weight: 700; font-size: 0.9rem; color: var(--dr-ink); }
+  .dr-menu-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 8px; border: 1px solid var(--dr-border); background: #ffffff; color: var(--dr-ink); cursor: pointer; padding: 0; }
+  .dr-menu-btn svg { width: 22px; height: 22px; stroke: currentColor; fill: none; }
+  .dr-mobile-nav { display: none; background: #ffffff; border-top: 1px solid var(--dr-border); padding: 1rem 18px 1.25rem; gap: 0.25rem; box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.14); }
+  .dr-mobile-nav.is-open { display: grid; }
+  .dr-mobile-nav a:not(.dr-btn) { font-family: var(--dr-head); font-weight: 600; font-size: 1rem; padding: 0.7rem 0.25rem; border-bottom: 1px solid var(--dr-border); }
+  .dr-mobile-nav a.dr-btn { margin-top: 0.75rem; }
+  @media (max-width: 639px) { .dr-header .dr-btn { display: none; } .dr-logo img { height: 34px; } }
+
+  .dr-hero { position: relative; isolation: isolate; overflow: hidden; background: var(--dr-deep); color: #ffffff; padding: 4.5rem 0 4rem; min-height: min(82vh, 720px); display: flex; align-items: center; }
+  .dr-hero__bg { position: absolute; inset: 0; z-index: -2; background-size: cover; background-position: center; animation: drKen 24s ease-in-out infinite alternate; }
+  @keyframes drKen { from { transform: scale(1); } to { transform: scale(1.07); } }
+  .dr-hero__overlay { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(12, 16, 20, 0.92) 0%, rgba(12, 16, 20, 0.78) 54%, rgba(12, 16, 20, 0.36) 100%); }
+  .dr-hero__grid { display: grid; gap: 2.5rem; align-items: center; }
+  .dr-hero__copy { max-width: 40rem; }
+  .dr-hero__copy > * { opacity: 0; transform: translateY(18px); animation: drEnter 700ms var(--dr-ease) forwards; }
+  .dr-hero__copy > *:nth-child(1) { animation-delay: 80ms; }
+  .dr-hero__copy > *:nth-child(2) { animation-delay: 160ms; }
+  .dr-hero__copy > *:nth-child(3) { animation-delay: 240ms; }
+  .dr-hero__copy > *:nth-child(4) { animation-delay: 320ms; }
+  .dr-hero__copy > *:nth-child(5) { animation-delay: 400ms; }
+  @keyframes drEnter { to { opacity: 1; transform: translateY(0); } }
+  .dr-hero h1 span { color: var(--dr-accent); }
+  .dr-hero__lead { font-size: 1.06rem; color: rgba(255, 255, 255, 0.88); max-width: 34rem; margin-bottom: 1.5rem; }
+  .dr-hero__points { display: flex; flex-wrap: wrap; gap: 0.7rem 1.4rem; margin: 0 0 2rem; padding: 0; list-style: none; font-size: 0.92rem; font-weight: 600; }
+  .dr-hero__points li { display: inline-flex; align-items: center; gap: 8px; }
+  .dr-hero__points li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--dr-accent); box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.16); }
+  .dr-hero__actions { display: flex; flex-direction: column; gap: 0.85rem; }
+  .dr-hero__card { display: none; background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 18px; padding: 1.4rem; color: #ffffff; }
+  .dr-hero__card-img { border-radius: 12px; overflow: hidden; aspect-ratio: 16 / 10; margin-bottom: 1rem; }
+  .dr-hero__card-img img { width: 100%; height: 100%; object-fit: cover; }
+
+  .dr-stats { background: var(--dr-accent); color: #ffffff; }
+  .dr-stats__grid { display: grid; grid-template-columns: repeat(2, 1fr); }
+  .dr-stat { padding: 1.35rem 1rem; text-align: center; border-top: 1px solid rgba(255, 255, 255, 0.2); border-left: 1px solid rgba(255, 255, 255, 0.2); }
+  .dr-stat:nth-child(odd) { border-left: 0; }
+  .dr-stat:nth-child(-n+2) { border-top: 0; }
+  .dr-stat__num { font-family: var(--dr-head); font-size: clamp(1.35rem, 3vw, 2rem); font-weight: 700; display: block; line-height: 1.1; }
+  .dr-stat__label { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.92; margin-top: 4px; display: block; }
+
+  .dr-section { padding: 4.5rem 0; }
+  .dr-section--alt { background: var(--dr-surface); }
+  .dr-section--dark { background: var(--dr-deep); color: #ffffff; }
+  .dr-section__head { max-width: 42rem; margin-bottom: 2.5rem; }
+  .dr-section__head--center { margin-inline: auto; text-align: center; }
+  .dr-section__head--center .dr-eyebrow { justify-content: center; }
+  .dr-section__sub { color: var(--dr-muted); font-size: 1.02rem; margin: 0; }
+  .dr-section--dark .dr-section__sub { color: rgba(255, 255, 255, 0.78); }
+
+  .dr-reveal { opacity: 0; transform: translateY(22px); transition: opacity 600ms var(--dr-ease), transform 600ms var(--dr-ease); }
+  .dr-reveal.is-visible { opacity: 1; transform: translateY(0); }
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @media (prefers-reduced-motion: no-preference) {
+      .dr-reveal { opacity: 1; transform: none; animation: drRev linear both; animation-timeline: view(); animation-range: entry 0% entry 30%; }
+      @keyframes drRev { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    }
+  }
+
+  .dr-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+  .dr-card { background: #ffffff; border: 1px solid var(--dr-border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; transition: transform 220ms var(--dr-ease), box-shadow 220ms var(--dr-ease); }
+  .dr-card:hover { transform: translateY(-4px); box-shadow: 0 20px 38px -14px rgba(0, 0, 0, 0.16); }
+  .dr-card__media { aspect-ratio: 16 / 10; overflow: hidden; position: relative; }
+  .dr-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 420ms var(--dr-ease); }
+  .dr-card:hover .dr-card__media img { transform: scale(1.05); }
+  .dr-card__num { position: absolute; top: 12px; left: 12px; background: rgba(15, 20, 28, 0.85); color: var(--dr-accent); font-family: var(--dr-head); font-weight: 700; font-size: 0.74rem; padding: 4px 10px; border-radius: 999px; }
+  .dr-card__body { padding: 1.45rem; }
+  .dr-card__body p { color: var(--dr-muted); font-size: 0.94rem; margin: 0; }
+
+  .dr-projects { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+  .dr-project { position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 4 / 3; margin: 0; background: var(--dr-deep); }
+  .dr-project img { width: 100%; height: 100%; object-fit: cover; transition: transform 440ms var(--dr-ease); }
+  .dr-project:hover img { transform: scale(1.06); }
+  .dr-project__cap { position: absolute; inset: auto 0 0 0; padding: 2.2rem 1.2rem 1rem; background: linear-gradient(to top, rgba(12, 16, 20, 0.92), transparent); color: #ffffff; }
+  .dr-project__tag { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dr-accent); }
+  .dr-project__title { font-family: var(--dr-head); font-weight: 700; font-size: 1.05rem; }
+
+  .dr-split { display: grid; gap: 2.5rem; align-items: center; }
+  .dr-about-img { border-radius: 18px; overflow: hidden; aspect-ratio: 4 / 3; box-shadow: 0 22px 44px -16px rgba(0, 0, 0, 0.18); }
+  .dr-about-img img { width: 100%; height: 100%; object-fit: cover; }
+  .dr-checks { display: grid; gap: 0.8rem; margin: 1.4rem 0 1.8rem; padding: 0; list-style: none; }
+  .dr-checks li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.95rem; }
+  .dr-checks svg { width: 20px; height: 20px; fill: var(--dr-accent); flex-shrink: 0; margin-top: 2px; }
+
+  .dr-steps { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+  .dr-step { padding: 1.75rem; border-radius: 14px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); }
+  .dr-step__num { font-family: var(--dr-head); font-size: 2.2rem; font-weight: 700; color: var(--dr-accent); display: block; margin-bottom: 0.5rem; }
+  .dr-step p { color: rgba(255, 255, 255, 0.78); font-size: 0.92rem; margin: 0; }
+
+  .dr-quote { background: var(--dr-primary); color: #ffffff; }
+  .dr-form-card { background: #ffffff; color: var(--dr-ink); border-radius: 18px; padding: 2rem; border-top: 4px solid var(--dr-accent); box-shadow: 0 24px 50px -18px rgba(0, 0, 0, 0.4); }
+  .dr-form { display: grid; gap: 0.85rem; margin-top: 1.2rem; }
+  .dr-form-row { display: grid; gap: 0.85rem; }
+  .dr-form input, .dr-form select, .dr-form textarea { width: 100%; padding: 0.82rem 0.95rem; font: inherit; font-size: 0.95rem; border: 1px solid rgba(20, 25, 38, 0.18); border-radius: 8px; background: #f9fafb; color: var(--dr-ink); }
+  .dr-form textarea { min-height: 96px; resize: vertical; }
+  .dr-form__status { padding: 0.85rem 1rem; border-radius: 8px; background: var(--dr-surface); border: 1px solid var(--dr-accent); font-size: 0.9rem; }
+
+  .dr-footer { background: var(--dr-deep); color: rgba(255, 255, 255, 0.8); padding: 3.5rem 0 5.5rem; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+  .dr-footer__grid { display: grid; gap: 2rem; }
+  .dr-footer h4 { color: var(--dr-accent); font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 0.85rem; }
+  .dr-footer__links { display: grid; gap: 0.5rem; font-size: 0.92rem; }
+  .dr-footer__links a:hover { color: var(--dr-accent); }
+  .dr-footer__bottom { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255, 255, 255, 0.1); display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.82rem; color: rgba(255, 255, 255, 0.58); }
+  .dr-footer__credit { margin-top: 1rem; text-align: center; font-size: 0.8rem; color: rgba(255, 255, 255, 0.65); }
+  .dr-footer__credit a { color: var(--dr-accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .dr-mobile-bar { position: fixed; inset: auto 0 0 0; z-index: 95; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(12px); border-top: 1px solid var(--dr-border); padding: 0.65rem 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+
+  @media (min-width: 640px) {
+    .dr-hero__actions { flex-direction: row; }
+    .dr-stats__grid { grid-template-columns: repeat(4, 1fr); }
+    .dr-stat { border-top: 0 !important; border-left: 1px solid rgba(255, 255, 255, 0.2) !important; }
+    .dr-stat:first-child { border-left: 0 !important; }
+    .dr-grid, .dr-projects, .dr-steps, .dr-form-row { grid-template-columns: repeat(2, 1fr); }
+    .dr-footer__grid { grid-template-columns: 1.4fr 1fr 1fr; }
+    .dr-footer__bottom { flex-direction: row; justify-content: space-between; }
+    .dr-mobile-bar { display: none; }
+    .dr-footer { padding-bottom: 3rem; }
+  }
+  @media (min-width: 1024px) {
+    .dr-nav, .dr-header__phone { display: flex; }
+    .dr-menu-btn, .dr-mobile-nav { display: none !important; }
+    .dr-hero__grid, .dr-split { grid-template-columns: 1fr 1fr; gap: 3.5rem; }
+    .dr-hero__card { display: block; }
+    .dr-grid, .dr-projects { grid-template-columns: repeat(3, 1fr); }
+    .dr-steps { grid-template-columns: repeat(4, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dr-hero__bg, .dr-hero__copy > *, .dr-reveal { animation: none !important; opacity: 1 !important; transform: none !important; transition: none !important; }
+  }
+</style>
+<div class="dr-root"><header class="dr-header" id="drHeader">
+      <div class="dr-container dr-header__inner">
+        <a href="#top" class="dr-brand" aria-label="De La Rosa Deck, Siding & Fence"><span class="dr-brand__mark">DE</span><div><span class="dr-brand__name">De La Rosa</span><span class="dr-brand__sub">Deck · Siding · Fence</span></div></a>
+        <nav class="dr-nav" aria-label="Main Navigation">
+          <a href="#services">Services</a>
+          <a href="#projects">Projects</a>
+          <a href="#about">About Us</a>
+          <a href="#process">Process</a>
+        </nav>
+        <div class="dr-header__actions">
+          <a href="tel:+19789798600" class="dr-header__phone">(978) 979-8600</a>
+          <a href="#quote" class="dr-btn dr-btn--accent dr-btn--sm">Free Estimate</a>
+          <button type="button" class="dr-menu-btn" id="drMenuBtn" aria-label="Open Menu" aria-expanded="false" aria-controls="drMobileNav">
+            <svg viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+      <nav class="dr-mobile-nav" id="drMobileNav" aria-label="Mobile Navigation">
+        <a href="#top">Home</a>
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#about">About Us</a>
+        <a href="#process">Process</a>
+        <a href="tel:+19789798600">Call (978) 979-8600</a>
+        <a href="#quote" class="dr-btn dr-btn--accent dr-btn--block dr-btn--sm">Free Estimate</a>
+      </nav>
+    </header><main id="top"><section class="dr-hero">
+      <div class="dr-hero__bg" style="background-image:url('https://techteamseolvit-cell.github.io/DelarosaDeckSidingFence/assets/img/hero-deck.jpg');" aria-hidden="true"></div>
+      <div class="dr-hero__overlay"></div>
+      <div class="dr-container dr-hero__grid">
+        <div class="dr-hero__copy">
+          <div class="dr-eyebrow">Salem, MA · North Shore Exterior Specialists</div>
+          <h1>Custom Decks, Siding &amp; <span>Fencing Built to Last</span>.</h1>
+          <p class="dr-hero__lead">Salem’s trusted exterior remodeling team for composite &amp; wood decks, vinyl &amp; cedar siding, quality fencing, and roofing across Massachusetts’ North Shore.</p>
+          <ul class="dr-hero__points"><li>Composite &amp; Wood Decks</li><li>Vinyl &amp; Cedar Siding</li><li>Salem &amp; North Shore, MA</li></ul>
+          <div class="dr-hero__actions">
+            <a href="#quote" class="dr-btn dr-btn--accent">Get Your Free Estimate</a>
+            <a href="tel:+19789798600" class="dr-btn dr-btn--outline-light">Call (978) 979-8600</a>
+          </div>
+        </div>
+        <aside class="dr-hero__card">
+          <div class="dr-hero__card-img"><img src="https://techteamseolvit-cell.github.io/DelarosaDeckSidingFence/assets/img/hero-deck.jpg" alt="Coastal Composite Decks &amp; Siding"></div>
+          <h3 style="margin:0 0 0.5rem;color:#fff;">Coastal Composite Decks &amp; Siding</h3>
+          <a href="#projects" class="dr-btn dr-btn--accent dr-btn--sm">View Projects</a>
+        </aside>
+      </div>
+    </section><section class="dr-stats">
+      <div class="dr-container dr-stats__grid">
+        <div class="dr-stat"><span class="dr-stat__num">Salem, MA</span><span class="dr-stat__label">Local Headquarters</span></div><div class="dr-stat"><span class="dr-stat__num">3 Core</span><span class="dr-stat__label">Exterior Trades</span></div><div class="dr-stat"><span class="dr-stat__num">Coastal</span><span class="dr-stat__label">Weather-Rated</span></div><div class="dr-stat"><span class="dr-stat__num">Free</span><span class="dr-stat__label">On-Site Estimates</span></div>
+      </div>
+    </section><section class="dr-section" id="services">
+      <div class="dr-container">
+        <div class="dr-section__head dr-reveal">
+          <div class="dr-eyebrow">Our Services</div>
+          <h2>Specialized Craftsmanship &amp; Solutions</h2>
+          <p class="dr-section__sub">Dependable residential and commercial work across 62 Jefferson Ave, Salem, MA & North Shore.</p>
+        </div>
+        <div class="dr-grid">
+          <article class="dr-card dr-reveal">
+            <div class="dr-card__media"><img src="https://techteamseolvit-cell.github.io/DelarosaDeckSidingFence/assets/img/hero-deck.jpg" alt="Custom Decks &amp; Railings" loading="lazy"><span class="dr-card__num">01</span></div>
+            <div class="dr-card__body"><h3>Custom Decks &amp; Railings</h3><p>Composite and pressure-treated wood decks, stairs, porches, and sleek aluminum or vinyl railings built for outdoor living.</p></div>
+          </article><article class="dr-card dr-reveal">
+            <div class="dr-card__media"><img src="https://techteamseolvit-cell.github.io/DelarosaDeckSidingFence/assets/img/service-siding.jpg" alt="Siding Installation &amp; Repair" loading="lazy"><span class="dr-card__num">02</span></div>
+            <div class="dr-card__body"><h3>Siding Installation &amp; Repair</h3><p>Full vinyl and cedar siding replacements, trim capping, and weatherproofing engineered for coastal New England homes.</p></div>
+          </article><article class="dr-card dr-reveal">
+            <div class="dr-card__media"><img src="https://techteamseolvit-cell.github.io/DelarosaDeckSidingFence/assets/img/service-fence.jpg" alt="Fence Construction" loading="lazy"><span class="dr-card__num">03</span></div>
+            <div class="dr-card__body"><h3>Fence Construction</h3><p>Privacy vinyl fences, classic cedar pickets, and custom gates installed straight, plumb, and secure.</p></div>
+          </article>
+        </div>
+      </div>
+    </section><section class="dr-section dr-section--alt" id="projects">
+      <div class="dr-container">
+        <div class="dr-section__head dr-reveal">
+          <div class="dr-eyebrow">Our Work</div>
+          <h2>Recent Local Projects</h2>
+          <p class="dr-section__sub">Completed projects across 62 Jefferson Ave, Salem, MA & North Shore.</p>
+        </div>
+        <div class="dr-projects">
+          <figure class="dr-project dr-reveal">
+            <img src="https://techteamseolvit-cell.github.io/DelarosaDeckSidingFence/assets/img/hero-deck.jpg" alt="Composite Deck &amp; Black Railings" loading="lazy">
+            <figcaption class="dr-project__cap"><span class="dr-project__tag">Salem, MA</span><span class="dr-project__title">Composite Deck &amp; Black Railings</span></figcaption>
+          </figure><figure class="dr-project dr-reveal">
+            <img src="https://techteamseolvit-cell.github.io/DelarosaDeckSidingFence/assets/img/service-siding.jpg" alt="Full Vinyl Lap Siding &amp; Trim" loading="lazy">
+            <figcaption class="dr-project__cap"><span class="dr-project__tag">North Shore, MA</span><span class="dr-project__title">Full Vinyl Lap Siding &amp; Trim</span></figcaption>
+          </figure><figure class="dr-project dr-reveal">
+            <img src="https://techteamseolvit-cell.github.io/DelarosaDeckSidingFence/assets/img/service-fence.jpg" alt="Cedar &amp; Vinyl Privacy Fence" loading="lazy">
+            <figcaption class="dr-project__cap"><span class="dr-project__tag">Salem, MA</span><span class="dr-project__title">Cedar &amp; Vinyl Privacy Fence</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section><section class="dr-section" id="about">
+      <div class="dr-container dr-split">
+        <div class="dr-about-img dr-reveal"><img src="https://techteamseolvit-cell.github.io/DelarosaDeckSidingFence/assets/img/service-siding.jpg" alt="De La Rosa Deck, Siding & Fence" loading="lazy"></div>
+        <div class="dr-reveal">
+          <div class="dr-eyebrow">About Us</div>
+          <h2>Exterior Craftsmanship Across Salem &amp; the North Shore.</h2>
+          <p class="dr-section__sub">Based at 62 Jefferson Ave in Salem, MA, De La Rosa Deck, Siding &amp; Fence protects and upgrades New England homes with durable outdoor structures, tight siding envelopes, and clean workmanship.</p>
+          <ul class="dr-checks">
+            <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg><span><strong>Coastal Grade Materials:</strong> Composite decking, vinyl siding, and cedar built for salt air.</span></li><li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg><span><strong>Direct Local Crew:</strong> Responsive communication and tidy daily job sites in Salem &amp; beyond.</span></li><li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg><span><strong>Complete Exterior Scope:</strong> Decks, siding, fencing, gutters, and roofing coordination.</span></li>
+          </ul>
+          <a href="#quote" class="dr-btn dr-btn--primary">Get Your Free Estimate</a>
+        </div>
+      </div>
+    </section><section class="dr-section dr-section--dark" id="process">
+      <div class="dr-container">
+        <div class="dr-section__head dr-section__head--center dr-reveal">
+          <div class="dr-eyebrow">How We Work</div>
+          <h2>Four Steps From Quote to Completion</h2>
+        </div>
+        <div class="dr-steps">
+          <article class="dr-step dr-reveal"><span class="dr-step__num">01</span><h3>Free Estimate</h3><p>Call (978) 979-8600 or submit your project details online for a fast quote.</p></article>
+          <article class="dr-step dr-reveal"><span class="dr-step__num">02</span><h3>Clear Proposal</h3><p>Transparent scope, materials, and scheduling before work starts.</p></article>
+          <article class="dr-step dr-reveal"><span class="dr-step__num">03</span><h3>Skilled Execution</h3><p>Our experienced crew completes the job cleanly and on schedule.</p></article>
+          <article class="dr-step dr-reveal"><span class="dr-step__num">04</span><h3>Final Walkthrough</h3><p>We review every detail with you to ensure 100% satisfaction.</p></article>
+        </div>
+      </div>
+    </section><section class="dr-section dr-quote" id="quote">
+      <div class="dr-container dr-split">
+        <div class="dr-reveal">
+          <div class="dr-eyebrow">Get Started</div>
+          <h2>Request Your Free Estimate Today.</h2>
+          <p style="color:rgba(255,255,255,0.82);max-width:32rem;margin-bottom:1.5rem;">Serving 62 Jefferson Ave, Salem, MA & North Shore. Call us directly or send your project details below.</p>
+          <a href="tel:+19789798600" class="dr-btn dr-btn--accent">Call (978) 979-8600</a>
+        </div>
+        <div class="dr-form-card dr-reveal">
+          <h3 style="margin:0 0 0.25rem;">Request a Quote</h3>
+          <p style="margin:0;font-size:0.9rem;color:var(--dr-muted);">Direct response from De La Rosa Deck, Siding & Fence.</p>
+          <form class="dr-form" id="drQuoteForm">
+            <div class="dr-form-row">
+              <input type="text" name="name" placeholder="Full Name*" required>
+              <input type="tel" name="phone" placeholder="Phone Number*" required>
+            </div>
+            <input type="email" name="email" placeholder="Email Address*" required>
+            <textarea name="details" placeholder="Describe your project and location..."></textarea>
+            <button type="submit" class="dr-btn dr-btn--accent dr-btn--block">Submit Estimate Request</button>
+            <div class="dr-form__status" id="drFormStatus" hidden></div>
+          </form>
+        </div>
+      </div>
+    </section></main><footer class="dr-footer">
+      <div class="dr-container">
+        <div class="dr-footer__grid">
+          <div>
+            <div style="font-family:var(--dr-head);font-weight:700;font-size:1.2rem;color:#fff;margin-bottom:0.5rem;">De La Rosa Deck, Siding & Fence</div>
+            <p style="max-width:24rem;font-size:0.9rem;color:rgba(255,255,255,0.68);">Serving 62 Jefferson Ave, Salem, MA & North Shore with dependable craftsmanship and free estimates.</p>
+          </div>
+          <div>
+            <h4>Navigation</h4>
+            <div class="dr-footer__links">
+              <a href="#services">Services</a>
+              <a href="#projects">Projects</a>
+              <a href="#about">About Us</a>
+              <a href="#process">Process</a>
+            </div>
+          </div>
+          <div>
+            <h4>Contact</h4>
+            <div class="dr-footer__links">
+              <a href="tel:+19789798600">(978) 979-8600</a>
+              <a href="mailto:arsenio.dlr@gmail.com">arsenio.dlr@gmail.com</a>
+              <span>62 Jefferson Ave, Salem, MA & North Shore</span>
+            </div>
+          </div>
+        </div>
+        <div class="dr-footer__bottom">
+          <div>&copy; 2026 De La Rosa Deck, Siding & Fence. All rights reserved.</div>
+          <div>62 Jefferson Ave, Salem, MA & North Shore</div>
+        </div>
+        <div class="dr-footer__credit">
+          <a href="https://seolvit.com/" target="_blank" rel="noopener noreferrer">made with love by SEOLVIT</a>
+        </div>
+      </div>
+    </footer>
+    <div class="dr-mobile-bar">
+      <a href="tel:+19789798600" class="dr-btn dr-btn--primary dr-btn--sm">Call (978) 979-8600</a>
+      <a href="#quote" class="dr-btn dr-btn--accent dr-btn--sm">Free Estimate</a>
+    </div></div><script>
+  (function () {
+    var syncTop = function () {
+      var bar = document.getElementById("wpadminbar");
+      var vis = bar && getComputedStyle(bar).display !== "none" && getComputedStyle(bar).position === "fixed";
+      document.documentElement.style.setProperty("--dr-sticky-top", vis ? bar.offsetHeight + "px" : "0px");
+    };
+    syncTop();
+    window.addEventListener("resize", syncTop);
+    var header = document.getElementById("drHeader");
+    if (header) {
+      var onScroll = function () { header.classList.toggle("is-scrolled", window.scrollY > 24); };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+    }
+    var btn = document.getElementById("drMenuBtn");
+    var nav = document.getElementById("drMobileNav");
+    if (btn && nav) {
+      btn.addEventListener("click", function () {
+        var open = nav.classList.toggle("is-open");
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      nav.querySelectorAll("a").forEach(function (a) {
+        a.addEventListener("click", function () { nav.classList.remove("is-open"); btn.setAttribute("aria-expanded", "false"); });
+      });
+    }
+    if (!CSS.supports("(animation-timeline: view()) and (animation-range: entry)")) {
+      var els = document.querySelectorAll(".dr-reveal");
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); } });
+        }, { threshold: 0.12 });
+        els.forEach(function (el) { io.observe(el); });
+      } else { els.forEach(function (el) { el.classList.add("is-visible"); }); }
+    }
+    var form = document.getElementById("drQuoteForm");
+    var status = document.getElementById("drFormStatus");
+    if (form && status) {
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var d = new FormData(form);
+        var nm = (d.get("name") || "").toString().trim();
+        status.innerHTML = "<strong>Thank you" + (nm ? ", " + nm : "") + "!</strong> Call <a href=\"tel:+19789798600\" style=\"text-decoration:underline;font-weight:700;\">(978) 979-8600</a> or email arsenio.dlr@gmail.com.";
+        status.hidden = false;
+        form.reset();
+      });
+    }
+  })();
+</script>
